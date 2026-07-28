@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Jinane ❤️ — From My Heart</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       Typography & Core Reset
+       ========================================================================== */
+    :root {
+      --bg-dark: #0f172a;
+      --bg-darker: #090d16;
+      --pink-accent: #f472b6;
+      --pink-glow: rgba(244, 114, 182, 0.35);
+      --gold-accent: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-glow: rgba(245, 158, 11, 0.25);
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --glass-bg: rgba(15, 23, 42, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-hover: rgba(244, 114, 182, 0.4);
+      --font-serif: 'Cinzel', serif;
+      --font-cursive: 'Great Vibes', cursive;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-darker);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(244, 114, 182, 0.3);
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       Background FX & Glows
+       ========================================================================== */
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cursor-glow {
+      position: fixed;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      transition: opacity 0.3s ease;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+      animation: floatOrb 20s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: rgba(244, 114, 182, 0.18);
+      top: -100px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: rgba(245, 158, 11, 0.12);
+      bottom: -150px;
+      right: -100px;
+      animation-delay: -7s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(60px, 40px) scale(1.1); }
+      100% { transform: translate(-40px, 80px) scale(0.95); }
+    }
+
+    /* ==========================================================================
+       Music Toggle
+       ========================================================================== */
+    .music-toggle {
+      position: fixed;
+      top: 25px;
+      right: 25px;
+      z-index: 100;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .music-toggle:hover {
+      border-color: var(--pink-accent);
+      box-shadow: 0 0 20px var(--pink-glow);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       1. Splash Screen
+       ========================================================================== */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 100%);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      transition: opacity 1.2s cubic-bezier(0.77, 0, 0.175, 1), visibility 1.2s;
+    }
+
+    .splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-content {
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .splash-heart {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      animation: pulseHeart 2s infinite ease-in-out;
+      filter: drop-shadow(0 0 15px rgba(244, 114, 182, 0.6));
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .splash-title {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .splash-subtitle {
+      color: var(--text-muted);
+      font-weight: 300;
+      font-size: 1.05rem;
+      margin-bottom: 35px;
+    }
+
+    .enter-btn {
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.5s ease;
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.25), rgba(245, 158, 11, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-primary);
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .enter-btn.ready {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .enter-btn:hover {
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.45), rgba(245, 158, 11, 0.45));
+      border-color: var(--pink-accent);
+      box-shadow: 0 0 25px var(--pink-glow);
+    }
+
+    /* ==========================================================================
+       Layout & Glass Cards
+       ========================================================================== */
+    .main-wrapper {
+      position: relative;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    .main-wrapper.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      transition: all 0.4s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 20px 50px rgba(244, 114, 182, 0.15);
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 45px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       Sections Styling
+       ========================================================================== */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .hero-glass-card {
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 60px 40px;
+      border-radius: 30px;
+      max-width: 650px;
+      width: 100%;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .golden-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 6px 18px;
+      border-radius: 20px;
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      line-height: 1.2;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--pink-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      font-weight: 300;
+      margin-bottom: 40px;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.3), rgba(245, 158, 11, 0.3));
+      border: 1px solid rgba(244, 114, 182, 0.5);
+      color: #ffffff;
+      padding: 16px 38px;
+      border-radius: 35px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px var(--pink-glow);
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.5), rgba(245, 158, 11, 0.5));
+    }
+
+    .letter-card {
+      padding: 50px;
+      line-height: 2;
+    }
+
+    .letter-para {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+      font-weight: 300;
+    }
+
+    .highlight-text {
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 1.2rem;
+      border-left: 2px solid var(--pink-accent);
+      padding-left: 15px;
+      margin: 30px 0;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .reason-card {
+      padding: 30px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reason-icon {
+      font-size: 2rem;
+    }
+
+    .promises-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .promise-card {
+      padding: 24px 30px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .promise-num {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .final-card {
+      text-align: center;
+      padding: 60px 30px;
+    }
+
+    .final-title {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      margin-bottom: 15px;
+    }
+
+    .final-text {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 35px;
+    }
+
+    .forgive-btn {
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.35), rgba(245, 158, 11, 0.35));
+      border: 1px solid var(--pink-accent);
+      color: #ffffff;
+      padding: 18px 45px;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 30px var(--pink-glow);
+    }
+
+    .forgive-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 50px var(--pink-glow);
+    }
+
+    .forgive-response {
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 1s ease;
+    }
+
+    .forgive-response.show {
+      opacity: 1;
+      max-height: 200px;
+      margin-top: 35px;
+    }
+
+    .thank-you-msg {
+      font-family: var(--font-cursive);
+      font-size: 2.5rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.4rem; }
+      .section-heading { font-size: 1.8rem; }
+      .letter-card { padding: 30px 20px; }
+      .music-toggle { top: 15px; right: 15px; padding: 8px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <button class="music-toggle" id="musicToggle">
+    <span id="musicIcon">🎵</span>
+    <span id="musicText">Sound On</span>
+  </button>
+  <audio id="bgMusic" loop src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=piano-moment-114407.mp3"></audio>
+
+  <!-- Opening Splash Screen -->
+  <section class="splash-screen" id="splashScreen">
+    <div class="splash-content">
+      <div class="splash-heart">❤️</div>
+      <h1 class="splash-title">I'm Sorry, Jinane</h1>
+      <p class="splash-subtitle">A message from the bottom of my heart</p>
+      <button class="enter-btn ready" id="enterBtn">Touch to Open</button>
+    </div>
+  </section>
+
+  <!-- Main Website -->
+  <main class="main-wrapper" id="mainWrapper">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-glass-card">
+        <span class="golden-badge">With All My Sincerity</span>
+        <h1 class="hero-title">From My Heart...</h1>
+        <p class="hero-subtitle">Please read this until the end.</p>
+        <button class="cta-button" id="readBtn">❤️ Read My Heart</button>
+      </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section class="section" id="letter">
+      <div class="container">
+        <h2 class="section-heading">My Dearest Jinane</h2>
+        <div class="glass-card letter-card">
+          <p class="letter-para reveal">Jinane...</p>
+          <p class="letter-para reveal">I'm truly sorry.</p>
+          <p class="letter-para reveal">That day, my anger spoke before my heart.</p>
+          <p class="letter-para reveal">I never wanted to hurt you or make you feel controlled.</p>
+          <p class="letter-para reveal">You know me... Sometimes I get angry quickly, but my heart never wants to hurt you.</p>
+          <p class="letter-para reveal">Everything I said came from fear of losing someone precious to me, not because I wanted to make you sad.</p>
+          <p class="letter-para reveal">If my words hurt you... I'm deeply sorry.</p>
+          <p class="letter-para reveal highlight-text">You deserve kindness, respect and love.</p>
+          <p class="letter-para reveal">I hope you can forgive me.</p>
+          <p class="letter-para reveal" style="text-align: center; font-size: 2rem; margin-top: 20px;">❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reasons Section -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-heading">What You Mean To Me</h2>
+        <div class="reasons-grid">
+          <div class="glass-card reason-card reveal">
+            <div class="reason-icon">❤️</div>
+            <p>Your smile makes my day better.</p>
+          </div>
+          <div class="glass-card reason-card reveal">
+            <div class="reason-icon">🤍</div>
+            <p>You are special to me.</p>
+          </div>
+          <div class="glass-card reason-card reveal">
+            <div class="reason-icon">🌹</div>
+            <p>I never wanted to lose you.</p>
+          </div>
+          <div class="glass-card reason-card reveal">
+            <div class="reason-icon">✨</div>
+            <p>Every day with you means something.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promise Section -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-heading">My Promise</h2>
+        <div class="promises-container">
+          <div class="glass-card promise-card reveal">
+            <span class="promise-num">01</span>
+            <p>I promise to think before speaking.</p>
+          </div>
+          <div class="glass-card promise-card reveal">
+            <span class="promise-num">02</span>
+            <p>I promise to control my anger better.</p>
+          </div>
+          <div class="glass-card promise-card reveal">
+            <span class="promise-num">03</span>
+            <p>I promise to respect your feelings.</p>
+          </div>
+          <div class="glass-card promise-card reveal">
+            <span class="promise-num">04</span>
+            <p>I promise to become a better person for us.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Section -->
+    <section class="section">
+      <div class="container">
+        <div class="glass-card final-card reveal">
+          <h2 class="final-title">Can we start again? ❤️</h2>
+          <p class="final-text">I don't want this misunderstanding to be stronger than what we have.</p>
+          
+          <button class="forgive-btn" id="forgiveBtn">🤍 Forgive Me</button>
+
+          <div class="forgive-response" id="forgiveResponse">
+            <p class="thank-you-msg">Thank you for reading everything...</p>
+            <p style="color: var(--text-primary); font-size: 1.1rem;">No matter what happens, you'll always have a special place in my heart. ❤️</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const splashScreen = document.getElementById('splashScreen');
+      const enterBtn = document.getElementById('enterBtn');
+      const mainWrapper = document.getElementById('mainWrapper');
+      const readBtn = document.getElementById('readBtn');
+      const forgiveBtn = document.getElementById('forgiveBtn');
+      const forgiveResponse = document.getElementById('forgiveResponse');
+      const musicToggle = document.getElementById('musicToggle');
+      const musicIcon = document.getElementById('musicIcon');
+      const musicText = document.getElementById('musicText');
+      const bgMusic = document.getElementById('bgMusic');
+      const cursorGlow = document.getElementById('cursorGlow');
+
+      enterBtn.addEventListener('click', () => {
+        splashScreen.classList.add('fade-out');
+        mainWrapper.classList.add('visible');
+        attemptPlayMusic();
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        cursorGlow.style.left = `${e.clientX}px`;
+        cursorGlow.style.top = `${e.clientY}px`;
+      });
+
+      let isPlaying = false;
+      function attemptPlayMusic() {
+        bgMusic.volume = 0.4;
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          updateMusicUI();
+        }).catch(() => {
+          isPlaying = false;
+          updateMusicUI();
+        });
+      }
+
+      musicToggle.addEventListener('click', () => {
+        if (isPlaying) {
+          bgMusic.pause();
+          isPlaying = false;
+        } else {
+          bgMusic.volume = 0.4;
+          bgMusic.play();
+          isPlaying = true;
+        }
+        updateMusicUI();
+      });
+
+      function updateMusicUI() {
+        musicIcon.textContent = isPlaying ? '🎶' : '🎵';
+        musicText.textContent = isPlaying ? 'Sound On' : 'Sound Off';
+      }
+
+      readBtn.addEventListener('click', () => {
+        document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      const reveals = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('active');
+        });
+      }, { threshold: 0.15 });
+
+      reveals.forEach(el => revealObserver.observe(el));
+
+      forgiveBtn.addEventListener('click', (e) => {
+        forgiveBtn.style.display = 'none';
+        forgiveResponse.classList.add('show');
+        createBurst(e.clientX, e.clientY);
+      });
+
+      function createBurst(x, y) {
+        for (let i = 0; i < 35; i++) {
+          const el = document.createElement('div');
+          el.innerHTML = Math.random() > 0.5 ? '❤️' : '✨';
+          el.style.position = 'fixed';
+          el.style.left = `${x}px`;
+          el.style.top = `${y}px`;
+          el.style.fontSize = `${Math.random() * 20 + 14}px`;
+          el.style.pointerEvents = 'none';
+          el.style.zIndex = '999';
+          document.body.appendChild(el);
+
+          const destX = (Math.random() - 0.5) * 300;
+          const destY = (Math.random() - 0.5) * 300 - 80;
+
+          const anim = el.animate([
+            { transform: 'translate(0,0) scale(1)', opacity: 1 },
+            { transform: `translate(${destX}px, ${destY}px) scale(0)`, opacity: 0 }
+          ], { duration: 1200, easing: 'ease-out' });
+
+          anim.onfinish = () => el.remove();
+        }
+      }
+
+      // Particle Canvas
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      class Particle {
+        constructor() { this.reset(); }
+        reset() {
+          this.x = Math.random() * w;
+          this.y = h + 20;
+          this.size = Math.random() * 12 + 8;
+          this.speedY = Math.random() * 1 + 0.5;
+          this.opacity = Math.random() * 0.5 + 0.2;
+          this.type = Math.random() > 0.5 ? '❤️' : '✨';
+        }
+        update() {
+          this.y -= this.speedY;
+          if (this.y < -20) this.reset();
+        }
+        draw() {
+          ctx.globalAlpha = this.opacity;
+          ctx.font = `${this.size}px sans-serif`;
+          ctx.fillText(this.type, this.x, this.y);
+        }
+      }
+
+      const particles = Array.from({ length: 30 }, () => new Particle());
+      function render() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(render);
+      }
+      render();
+    });
+  </script>
+</body>
+</html>
